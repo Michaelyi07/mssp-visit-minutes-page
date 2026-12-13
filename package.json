@@ -1,0 +1,35 @@
+{
+  "name": "visit-minutes-review-page",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Workbench page /workbench/visits/:id/minutes - transcript side-by-side with structured minutes (S5-SAI-028)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "screenshots": "node scripts/screenshot.mjs",
+    "verify:overflow": "node scripts/verify_overflow.mjs",
+    "verify:gates": "npm run test && npm run build && npm run screenshots && npm run verify:overflow"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tdesign-react": "^1.10.3"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "playwright-core": "^1.49.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
