@@ -13,3 +13,4 @@ precheck_bak/
 dist/
 vitest.config.ts.timestamp-*.mjs
 npm_install*.log
+*.precheck_bak_*.docx

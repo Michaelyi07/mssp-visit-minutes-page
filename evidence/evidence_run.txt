@@ -8,7 +8,7 @@ Environment: Windows Server; Node v22.23.4 / npm 10.9.9; vitest 2.1.9; React 18.
 
 Command: `npm test` (npx vitest run)
 ```
-[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/WorkBuddyProjects/clawhunt/deliverables/2600_minutes_page[39m
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m<repo-root>[39m
 
  [32m✓[39m tests/states.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1788[2mms[22m[39m
    [33m[2m✓[22m[39m AC2: four states; consent-withdrawn disables every edit and writeback button[2m > [22mrenders all four state labels verbatim from the ticket [33m1318[2mms[22m[39m
