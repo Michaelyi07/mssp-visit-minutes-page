@@ -1,60 +1,69 @@
-# Evidence — Visit Minutes Review Edit Page (S5-SAI-028)
+# Evidence — Visit Minutes Review Edit Page (S5-SAI-028) — rework round 1 (2026-12-19)
 
 All records are raw console output of real runs (copy-paste, not retyped).
 
-Environment: Windows Server; Node v22.23.4 / npm 10.9.9; vitest 2.1.9; React 18.3.1; tdesign-react 1.19.0; TypeScript 5.7.2; vite 5.4.21; playwright-core 1.49.1 driving the locally installed Microsoft Edge headless.
+Environment: Windows; Node v22.23.4 / npm 10.9.9; vitest 2.1.9; React 18.3.1; tdesign-react (stylesheet now imported in src/main.tsx, rework round 1); TypeScript 5.7.2; vite 5.4.x; playwright-core 1.49.1 driving the locally installed Microsoft Edge headless.
 
 ## 1. Component & interaction tests (vitest, jsdom)
 
-Command: `npm test` (npx vitest run)
+Command: `npm test`
 ```
-[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m<repo-root>[39m
 
- [32m✓[39m tests/states.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1788[2mms[22m[39m
-   [33m[2m✓[22m[39m AC2: four states; consent-withdrawn disables every edit and writeback button[2m > [22mrenders all four state labels verbatim from the ticket [33m1318[2mms[22m[39m
- [32m✓[39m tests/regenerate.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 3043[2mms[22m[39m
-   [33m[2m✓[22m[39m AC3: regenerate pops a second confirmation with unsaved edits[2m > [22mopens the confirm dialog when unsaved edits exist; confirming proceeds [33m1812[2mms[22m[39m
-   [33m[2m✓[22m[39m AC3: regenerate pops a second confirmation with unsaved edits[2m > [22mcanceling the dialog keeps the edits [33m870[2mms[22m[39m
-   [33m[2m✓[22m[39m AC3: regenerate pops a second confirmation with unsaved edits[2m > [22mregenerates directly when there are no unsaved edits [33m358[2mms[22m[39m
- [32m✓[39m tests/page_interactions.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 5016[2mms[22m[39m
-   [33m[2m✓[22m[39m scope coverage: left column interactions[2m > [22mkeyword search filters transcript segments [33m1259[2mms[22m[39m
-   [33m[2m✓[22m[39m scope coverage: left column interactions[2m > [22mkeyword search with no hit shows an empty hint [33m719[2mms[22m[39m
-   [33m[2m✓[22m[39m scope coverage: right column lists and bottom actions[2m > [22mthree lists support add, edit and remove; decision makers carry 「匹配联系人」 [33m1014[2mms[22m[39m
-   [33m[2m✓[22m[39m scope coverage: right column lists and bottom actions[2m > [22m「保存草稿」 produces a human-edited version note; 「确认并写回 CRM」 opens the diff preview with changed rows highlighted [33m1198[2mms[22m[39m
- [32m✓[39m tests/citation.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 674[2mms[22m[39m
-   [33m[2m✓[22m[39m AC1: citation badge scrolls the left column and flashes the segment[2m > [22mscrolls to the cited segment and applies the flash highlight class [33m522[2mms[22m[39m
+> visit-minutes-review-page@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/WorkBuddyProjects/clawhunt/deliverables/2600_minutes_page[39m
+
+ [32m✓[39m tests/states.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1177[2mms[22m[39m
+   [33m[2m✓[22m[39m AC2: four states; consent-withdrawn disables every edit and writeback button[2m > [22mrenders all four state labels verbatim from the ticket [33m844[2mms[22m[39m
+ [32m✓[39m tests/regenerate.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 2287[2mms[22m[39m
+   [33m[2m✓[22m[39m AC3: regenerate pops a second confirmation with unsaved edits[2m > [22mopens the confirm dialog when unsaved edits exist; confirming proceeds [33m1233[2mms[22m[39m
+   [33m[2m✓[22m[39m AC3: regenerate pops a second confirmation with unsaved edits[2m > [22mcanceling the dialog keeps the edits [33m791[2mms[22m[39m
+ [32m✓[39m tests/page_interactions.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 3393[2mms[22m[39m
+   [33m[2m✓[22m[39m scope coverage: left column interactions[2m > [22mkeyword search filters transcript segments [33m848[2mms[22m[39m
+   [33m[2m✓[22m[39m scope coverage: left column interactions[2m > [22mkeyword search with no hit shows an empty hint [33m562[2mms[22m[39m
+   [33m[2m✓[22m[39m scope coverage: right column lists and bottom actions[2m > [22mthree lists support add, edit and remove; decision makers carry 「匹配联系人」 [33m552[2mms[22m[39m
+   [33m[2m✓[22m[39m scope coverage: right column lists and bottom actions[2m > [22m「保存草稿」 produces a human-edited version note; 「确认并写回 CRM」 opens the diff preview with changed rows highlighted [33m785[2mms[22m[39m
+ [32m✓[39m tests/citation.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 583[2mms[22m[39m
+   [33m[2m✓[22m[39m AC1: citation badge scrolls the left column and flashes the segment[2m > [22mscrolls to the cited segment and applies the flash highlight class [33m432[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
 [2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
-[2m   Start at [22m 14:37:08
-[2m   Duration [22m 76.30s[2m (transform 10.40s, setup 2.56s, collect 139.68s, tests 10.52s, environment 17.81s, prepare 2.14s)[22m
+[2m   Start at [22m 16:40:44
+[2m   Duration [22m 68.05s[2m (transform 10.37s, setup 2.61s, collect 136.62s, tests 7.44s, environment 14.72s, prepare 1.53s)[22m
+
 ```
+(exit code: 0)
 
 ## 2. TypeScript check + production build
 
-Command: `npm run build` (tsc -b && vite build)
+Command: `npm run build`
 ```
+
+> visit-minutes-review-page@1.0.0 build
+> tsc -b && vite build
+
 [36mvite v5.4.21 [32mbuilding for production...[36m[39m
 transforming...
-[32m✓[39m 3898 modules transformed.
+[32m✓[39m 3899 modules transformed.
 rendering chunks...
 computing gzip size...
 [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
-[2mdist/[22m[35massets/index-Dk5N0zSh.css  [39m[1m[2m179.89 kB[22m[1m[22m[2m │ gzip:  18.77 kB[22m
-[2mdist/[22m[36massets/index-D6MNGSZ8.js   [39m[1m[33m660.87 kB[39m[22m[2m │ gzip: 202.05 kB[22m
-[32m✓ built in 53.11s[39m
-
-[stderr]
+[2mdist/[22m[35massets/index-BGS1hWJx.css  [39m[1m[2m198.02 kB[22m[1m[22m[2m │ gzip:  21.73 kB[22m
+[2mdist/[22m[36massets/index-CYKFAjqU.js   [39m[1m[33m661.74 kB[39m[22m[2m │ gzip: 202.16 kB[22m
+[32m✓ built in 52.21s[39m
 [33m
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
 ```
+(exit code: 0)
 
-## 3. Four-state + handwritten-fallback screenshots (AC2)
+## 3. Screenshots (4 states x 2 resolutions + fallback + regenerate-confirm dialog = 11 png)
 
-Command: `npm run screenshots` (local dev server on port 5273 + Edge headless)
+Command: `node scripts/screenshot.mjs`
 ```
 shot: state_generating_1280x800.png
 shot: state_success_1280x800.png
@@ -66,13 +75,14 @@ shot: state_validation_failed_1920x1080.png
 shot: state_consent_withdrawn_1920x1080.png
 shot: handwritten_fallback_1280x800.png
 shot: handwritten_fallback_1920x1080.png
-done -> <repo-root>\screenshots
+shot: regenerate_confirm_1280x800.png
+done -> D:\WorkBuddyProjects\clawhunt\deliverables\2600_minutes_page\screenshots
 ```
-Output files: screenshots/ (10 PNG files: 4 states x 2 resolutions + handwritten fallback x 2).
+(exit code: 0)
 
-## 4. Overflow verification at 1280x800 and 1920x1080 (AC4)
+## 4. Overflow assertions at two resolutions
 
-Command: `npm run verify:overflow`
+Command: `node scripts/verify_overflow.mjs`
 ```
 1280x800 transcript: scroll=616 client=616 ok=true
 1280x800 minutes-form: scroll=616 client=616 ok=true
@@ -84,3 +94,27 @@ shot: overflow_check_1280x800.png
 shot: overflow_check_1920x1080.png
 no overflow at 1280x800 and 1920x1080
 ```
+(exit code: 0)
+
+## 5. Gate summary (verify_gates.py)
+
+Command: `python verify_gates.py`
+```
+[PASS] AC1: citation badge scrolls the left column and flashes the segment
+       [2m   Duration [22m 51.89s[2m (transform 14.38s, setup 1.16s, collect 41.62s, tests 952ms, environment 5.89s, prepare 814ms)[22m
+[PASS] AC2: four states; consent-withdrawn disables every edit and writeback button
+       [2m   Duration [22m 48.00s[2m (transform 13.50s, setup 605ms, collect 39.50s, tests 3.38s, environment 3.07s, prepare 342ms)[22m
+[PASS] AC3: regenerate pops a second confirmation with unsaved edits
+       [2m   Duration [22m 59.68s[2m (transform 12.73s, setup 762ms, collect 50.01s, tests 2.04s, environment 5.38s, prepare 594ms)[22m
+[PASS] AC4-scope: search/filter/marking/fallback/lists/actions/hint (verbatim anchors)
+       [2m   Duration [22m 38.62s[2m (transform 9.18s, setup 417ms, collect 31.82s, tests 2.48s, environment 2.76s, prepare 316ms)[22m
+[PASS] Build: TypeScript check + production build
+       (no output)
+[PASS] AC2-screenshots: four states x two resolutions + fallback + confirm dialog (11 png)
+       11 screenshots generated
+[PASS] AC4: no two-column overflow at 1280x800 and 1920x1080 (real Edge)
+       no overflow at 1280x800 and 1920x1080
+============================================================
+ALL GATES: PASS
+```
+(exit code: 0)

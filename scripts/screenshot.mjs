@@ -1,4 +1,5 @@
-// AC2/AC4 screenshot script - 4 states x 2 resolutions = 8 shots, plus handwritten fallback 2.
+// AC2/AC4 screenshot script - 4 states x 2 resolutions = 8 shots, plus handwritten fallback 2,
+// plus the unsaved-edit regenerate confirmation dialog (rework round 1).
 // playwright-core drives the locally installed Microsoft Edge (no chromium download).
 import { chromium } from "playwright-core";
 import { existsSync, mkdirSync } from "node:fs";
@@ -64,6 +65,23 @@ async function main() {
       await page.waitForSelector('[data-testid="handwritten-notes"]');
       await page.waitForTimeout(400);
       const file = "handwritten_fallback_" + vp.w + "x" + vp.h + ".png";
+      await page.screenshot({ path: path.join(outDir, file), fullPage: false });
+      console.log("shot: " + file);
+      await ctx.close();
+    }
+    // rework round 1: unsaved-edit regenerate confirmation dialog (1280x800)
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      const url = "http://127.0.0.1:5273/workbench/visits/v-2026-1201-0001/minutes?state=success";
+      await page.goto(url, { waitUntil: "networkidle" });
+      await page.waitForSelector('[data-testid="page-root"]');
+      await page.locator('[data-testid="summary-input"] textarea').fill("拜访纪要摘要（人工补充：客户对新方案有采购意向，需主管复核后推进）。");
+      await page.waitForSelector('[data-testid="dirty-flag"]');
+      await page.click('[data-testid="regenerate"]');
+      await page.waitForSelector('[data-testid="regenerate-confirm"]');
+      await page.waitForTimeout(600);
+      const file = "regenerate_confirm_1280x800.png";
       await page.screenshot({ path: path.join(outDir, file), fullPage: false });
       console.log("shot: " + file);
       await ctx.close();

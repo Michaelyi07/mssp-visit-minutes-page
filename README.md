@@ -16,9 +16,9 @@ Stack: React 18 + TypeScript + TDesign (tdesign-react). All four ticket states (
 | `src/api/mockClient.ts` | Mock service layer (S3-SALES / S2-WB stubs; four states) |
 | `src/data/mockData.ts` | Fictional visit transcript, minutes, handwritten notes |
 | `tests/` | 18 vitest component/interaction tests (AC1-AC3 + scope coverage) |
-| `scripts/screenshot.mjs` | 4 states × 2 resolutions screenshots + handwritten fallback (real browser via playwright-core + local Edge) |
+| `scripts/screenshot.mjs` | 4 states × 2 resolutions screenshots + handwritten fallback + unsaved-edit regenerate confirmation dialog = 11 png (real browser via playwright-core + local Edge) |
 | `scripts/verify_overflow.mjs` | AC4: no-overflow assertions at 1280×800 and 1920×1080 + screenshots |
-| `screenshots/` | Generated screenshots (state_*.png, handwritten_fallback_*.png, overflow_check_*.png) |
+| `screenshots/` | Generated screenshots (state_*.png, handwritten_fallback_*.png, regenerate_confirm_1280x800.png, overflow_check_*.png) |
 | `verify_gates.py` | Per-AC verification gates (wraps npm test/build/screenshots/verify:overflow) |
 
 ## How to run

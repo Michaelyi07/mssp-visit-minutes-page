@@ -29,3 +29,15 @@
 
 - 命令：`python verify_gates.py`（自动拉起 dev server → 5 个 vitest/build 子闸 + 截图 10 张 + 溢出断言 → 自动关闭）
 - 结果：`ALL GATES: PASS`
+
+
+## 6. 返工轮 1（2026-12-19，重新交付）
+
+返工点（[major] TDesign 全局样式未引入）修复后全量重验：
+
+1. `src/main.tsx` 引入 `tdesign-react/es/style/index.css`（主题变量 --td-* 恢复）→ `npm run build` 构建成功、样式打包进 dist。
+2. 截图全部重拍：4 状态 × 2 分辨率 + 手写要点 fallback × 2 + **新增二次确认框截图**（`screenshots/regenerate_confirm_1280x800.png`：带遮罩的 TDesign Dialog，标题「重新生成确认」、提示文案与「确认重新生成/取消」按钮正常渲染）。逐张人工目检：输入框/按钮/标签均为 TDesign 主题样式，无黑色缺省边框；确认框有遮罩不再叠页。
+3. 溢出断言重跑：两分辨率 `no overflow`，overflow_check_*.png 重生成。
+4. `npm test` → 18 passed（与客户本地 `npm ci` 后 vitest 结果一致）；`python verify_gates.py` → ALL GATES: PASS（AC2-screenshots 闸更新为 11 png）。
+- 完整原始输出：`evidence/evidence_run.txt`（含每步 exit code）。
+- 环境：Node v22.23.4 / vitest 2.1.9 / vite 5.4.x / playwright-core 1.49.1（本机 Edge headless）。

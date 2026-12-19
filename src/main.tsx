@@ -1,6 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { VisitMinutesPage } from "./pages/VisitMinutesPage";
+// TDesign 全量样式（返工轮 1：v1 缺失导致主题变量 --td-* 缺失、弹层/下拉/控件无样式）
+import "tdesign-react/es/style/index.css";
 import "./styles.css";
 
 // 极简路由解析：/workbench/visits/:id/minutes + mock 状态查询参数

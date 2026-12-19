@@ -84,9 +84,9 @@ def main():
         r = subprocess.run("node scripts/screenshot.mjs",
                            capture_output=True, text=True, timeout=600, shell=True)
         n_shots = (r.stdout or "").count("shot:")
-        ok = r.returncode == 0 and n_shots == 10
+        ok = r.returncode == 0 and n_shots == 11  # rework round 1: + regenerate_confirm_1280x800.png
         ok_all = ok_all and ok
-        print("[{}] AC2-screenshots: four states x two resolutions + fallback (10 png)".format(
+        print("[{}] AC2-screenshots: four states x two resolutions + fallback + confirm dialog (11 png)".format(
             "PASS" if ok else "FAIL"))
         print("       {} screenshots generated".format(n_shots))
 
