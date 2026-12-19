@@ -13,7 +13,7 @@ Command: `npm test`
 > vitest run
 
 
-[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/WorkBuddyProjects/clawhunt/deliverables/2600_minutes_page[39m
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m<repo-root>[39m
 
  [32m✓[39m tests/states.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1177[2mms[22m[39m
    [33m[2m✓[22m[39m AC2: four states; consent-withdrawn disables every edit and writeback button[2m > [22mrenders all four state labels verbatim from the ticket [33m844[2mms[22m[39m
@@ -76,7 +76,7 @@ shot: state_consent_withdrawn_1920x1080.png
 shot: handwritten_fallback_1280x800.png
 shot: handwritten_fallback_1920x1080.png
 shot: regenerate_confirm_1280x800.png
-done -> D:\WorkBuddyProjects\clawhunt\deliverables\2600_minutes_page\screenshots
+done -> <repo-root>\screenshots
 ```
 (exit code: 0)
 

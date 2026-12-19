@@ -1,0 +1,7 @@
+{
+ "ts": "2026-12-19T16:52:02",
+ "ticket": "S5-SAI-028 visit minutes page",
+ "gate": "G3 pytest-only limitation",
+ "verdict": "exception per delivery-SOP preflight G3 (vitest project)",
+ "consistency": "18 passed identical in README / verification_log / evidence_run.txt / solution_text"
+}
