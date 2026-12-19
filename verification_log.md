@@ -25,7 +25,7 @@
 - 命令：`npm run verify:overflow`
 - 结果：两分辨率下 transcript-panel / minutes-form / page 的 scrollWidth ≤ clientWidth，`no overflow at 1280x800 and 1920x1080`，截图 overflow_check_*.png
 
-## 5. 门禁汇总
+## 5. 门禁汇总 — v1 时点记录（返工轮 1 见 §6：截图闸更新为 11 png）
 
 - 命令：`python verify_gates.py`（自动拉起 dev server → 5 个 vitest/build 子闸 + 截图 10 张 + 溢出断言 → 自动关闭）
 - 结果：`ALL GATES: PASS`
